@@ -1,0 +1,25 @@
+---
+import { contact, phoneHref, type CtaLocation } from '../content/landing';
+
+interface Props {
+  location: CtaLocation;
+  /** Folyó szövegben: aláhúzott, sorközi link (nem kap külön érintési magasságot). */
+  inline?: boolean;
+  /** Montserrat telefonszám-stílus; kikapcsolva a szövegbetűt használja. */
+  display?: boolean;
+  class?: string;
+}
+
+const { location, inline = false, display = !inline, class: className } = Astro.props;
+---
+
+<a
+  href={phoneHref}
+  class:list={[
+    inline ? 'underline underline-offset-4' : 'inline-flex min-h-11 items-center whitespace-nowrap',
+    display ? 'font-display font-bold' : 'font-semibold',
+    className,
+  ]}
+  data-cta-type="phone"
+  data-cta-location={location}>{contact.phoneDisplay}</a
+>

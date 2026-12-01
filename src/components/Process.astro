@@ -1,0 +1,26 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { anchors, processIntro, processSteps } from '../content/landing';
+---
+
+<section id={anchors.process} class="on-dark bg-navy-900 text-cream" aria-labelledby="process-title">
+  <div class="wrap py-14 lg:py-26">
+    <div class="max-w-[35.5rem]">
+      <Eyebrow tone="dark">{processIntro.eyebrow}</Eyebrow>
+      <h2 id="process-title" class="mt-4 font-display text-h2 font-bold text-balance">{processIntro.title}</h2>
+      <p class="mt-4 text-cream/86">{processIntro.intro}</p>
+    </div>
+
+    <ol class="mt-8 grid gap-6 lg:mt-12 lg:grid-cols-3" role="list">
+      {
+        processSteps.map((step) => (
+          <li class="border-t border-cream/18 pt-5">
+            <p class="font-display text-eyebrow font-semibold text-gold uppercase">{step.label}</p>
+            <h3 class="mt-2.5 font-display text-h3 font-semibold text-balance">{step.title}</h3>
+            <p class="mt-2.5 text-cream/86">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

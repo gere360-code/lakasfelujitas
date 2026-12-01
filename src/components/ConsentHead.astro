@@ -1,0 +1,54 @@
+---
+/*
+ * Google Consent Mode v2 – alapállapotban minden statisztikai és hirdetési tárolás tiltott.
+ * A Google Tag Manager vagy a GA4 (gtag.js) kódja csak hozzájárulás után töltődik be
+ * (korábbi „Elfogadom” esetén azonnal, különben a sütisávban adott hozzájárulás után).
+ */
+import { trackingConfig, trackingEnabled } from '../content/landing';
+
+const { gtmId, ga4Id } = trackingConfig;
+---
+
+{
+  trackingEnabled && (
+    <script is:inline define:vars={{ gtmId, ga4Id }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+      });
+      window.pgLoadTags = function () {
+        if (window.pgTagsLoaded) return;
+        window.pgTagsLoaded = true;
+        window.gtag('consent', 'update', {
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted',
+          analytics_storage: 'granted',
+        });
+        var tag = document.createElement('script');
+        tag.async = true;
+        if (gtmId) {
+          window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+          tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+        } else {
+          window.gtag('js', new Date());
+          window.gtag('config', ga4Id);
+          tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+        }
+        document.head.appendChild(tag);
+      };
+      try {
+        var saved = JSON.parse(localStorage.getItem('pg-suti-hozzajarulas') || 'null');
+        if (saved && saved.v === 'granted' && Date.now() - saved.t < 31536000000) window.pgLoadTags();
+      } catch (e) {}
+    </script>
+  )
+}

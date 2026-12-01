@@ -1,0 +1,27 @@
+---
+import { contact, emailHref, type CtaLocation } from '../content/landing';
+
+interface Props {
+  location: CtaLocation;
+  /** Látható felirat; alapértelmezés szerint maga az e-mail-cím. */
+  label?: string;
+  tone?: 'dark' | 'light';
+  /** Folyó szövegben: sorközi link, külön érintési magasság nélkül. */
+  inline?: boolean;
+  class?: string;
+}
+
+const { location, label = contact.email, tone = 'light', inline = false, class: className } = Astro.props;
+---
+
+<a
+  href={emailHref}
+  class:list={[
+    !inline && 'inline-flex min-h-11 items-center',
+    'font-semibold underline decoration-1 underline-offset-4 hover:decoration-2',
+    tone === 'dark' ? 'text-cream hover:text-gold' : 'text-navy-900',
+    className,
+  ]}
+  data-cta-type="email"
+  data-cta-location={location}>{label}</a
+>

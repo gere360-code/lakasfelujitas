@@ -1,0 +1,67 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ReferenceLayout, ResolvedReference } from '../content/landing';
+
+interface Props {
+  reference: ResolvedReference;
+}
+
+const { reference } = Astro.props;
+
+const spans: Record<ReferenceLayout, string> = {
+  featured: 'lg:col-span-12',
+  wide: 'lg:col-span-7',
+  narrow: 'lg:col-span-5',
+  half: 'lg:col-span-6',
+};
+
+const isFeatured = reference.layout === 'featured';
+const isPair = reference.photos.length === 2;
+
+// Képszélesség-tipp a böngészőnek az elrendezés alapján (1160 px-es tartalmi szélesség).
+const sizes = isPair
+  ? isFeatured
+    ? '(min-width: 1024px) 23rem, calc(50vw - 1.5rem)'
+    : '(min-width: 1024px) 17.5rem, calc(50vw - 1.5rem)'
+  : reference.layout === 'wide'
+    ? '(min-width: 1024px) 41.5rem, calc(100vw - 2.5rem)'
+    : '(min-width: 1024px) 29.5rem, calc(100vw - 2.5rem)';
+
+// Koppintásra nagyobb méretben nyílik meg a fotó – JavaScript nélkül.
+const fullSize = await Promise.all(
+  reference.photos.map((photo) => getImage({ src: photo.src, width: Math.min(1600, photo.src.width) })),
+);
+const titleId = `ref-${reference.id}`;
+const imageClass = `w-full object-cover ${isPair ? 'aspect-[3/4]' : 'aspect-[4/3]'}`;
+---
+
+<li class={spans[reference.layout]}>
+  <article aria-labelledby={titleId} class:list={[isFeatured && 'lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-6']}>
+    <div class:list={['grid gap-2', isPair && 'grid-cols-2', isFeatured && 'lg:col-span-8']}>
+      {
+        reference.photos.map((photo, index) => (
+          <figure class="relative overflow-hidden rounded-[2px] bg-navy-900/10">
+            <a href={fullSize[index]?.src} class="block">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                widths={[360, 560, 800, 1100]}
+                sizes={sizes}
+                loading="lazy"
+                class={imageClass}
+              />
+              <span class="sr-only"> (nagyobb méretben)</span>
+            </a>
+            <figcaption class="pointer-events-none absolute bottom-2 left-2 rounded-[2px] bg-navy-950/88 px-2 py-1 font-display text-[0.6875rem] font-semibold tracking-[0.14em] text-cream uppercase">
+              {photo.label}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <div class:list={['mt-4', isFeatured && 'lg:col-span-4 lg:mt-0 lg:pb-2']}>
+      <h3 id={titleId} class="font-display text-h3 font-semibold text-balance">{reference.title}</h3>
+      <p class="mt-2 text-navy-900/86">{reference.summary}</p>
+    </div>
+  </article>
+</li>

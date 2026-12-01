@@ -1,0 +1,36 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import ReferenceItem from './ReferenceItem.astro';
+import CallButton from './CallButton.astro';
+import PhoneLink from './PhoneLink.astro';
+import { anchors, referencesIntro, visibleReferences } from '../content/landing';
+---
+
+{
+  visibleReferences.length > 0 && (
+    <section id={anchors.references} class="border-t border-navy-900/15 bg-cream" aria-labelledby="references-title">
+      <div class="wrap py-14 lg:py-26">
+        <div class="max-w-[35.5rem]">
+          <Eyebrow>{referencesIntro.eyebrow}</Eyebrow>
+          <h2 id="references-title" class="mt-4 font-display text-h2 font-bold text-balance">
+            {referencesIntro.title}
+          </h2>
+          <p class="mt-4 text-navy-900/88">{referencesIntro.intro}</p>
+        </div>
+
+        <ul class="mt-10 grid gap-y-10 lg:mt-14 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-16" role="list">
+          {visibleReferences.map((reference) => <ReferenceItem reference={reference} />)}
+        </ul>
+
+        <div class="mt-14 flex flex-col gap-3 border-t border-navy-900/20 pt-7 lg:mt-16 lg:flex-row lg:items-center lg:gap-10 lg:pt-10">
+          <div class="lg:flex-1">
+            <h3 class="font-display text-h3 font-semibold">{referencesIntro.ctaTitle}</h3>
+            <p class="mt-1.5 text-navy-900/88">{referencesIntro.ctaText}</p>
+          </div>
+          <CallButton location="references" variant="navy" class="mt-2 w-full lg:order-last lg:mt-0 lg:w-auto" />
+          <PhoneLink location="references" class="text-phone text-navy-900 hover:underline" />
+        </div>
+      </div>
+    </section>
+  )
+}

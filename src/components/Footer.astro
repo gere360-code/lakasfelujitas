@@ -1,0 +1,57 @@
+---
+import Logo from './Logo.astro';
+import PhoneLink from './PhoneLink.astro';
+import EmailLink from './EmailLink.astro';
+import { company, legalLinks, nav, trackingEnabled } from '../content/landing';
+
+const year = new Date().getFullYear();
+const consentEnabled = trackingEnabled;
+---
+
+<footer class="on-dark border-t border-cream/12 bg-navy-950 text-cream">
+  <div class="wrap flex flex-col gap-4 pt-7 pb-9 lg:pt-9 lg:pb-11">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <Logo />
+      <nav aria-label="Lábléc navigáció">
+        <ul class="flex flex-wrap gap-x-6 gap-y-1 lg:gap-x-8" role="list">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} class="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-cream/85 no-underline hover:text-gold">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="flex flex-col lg:flex-row lg:items-center lg:gap-6">
+        <PhoneLink location="footer" display={false} class="text-cream underline underline-offset-4 hover:text-gold" />
+        <EmailLink location="footer" tone="dark" />
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1 text-small text-cream/72 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+      <p>© {year} {company.name}</p>
+      {
+        legalLinks.map((link) => (
+          <a href={link.href} class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-gold sm:min-h-0">
+            {link.label}
+          </a>
+        ))
+      }
+      {
+        consentEnabled && (
+          <button
+            type="button"
+            data-open-consent
+            hidden
+            class="inline-flex min-h-11 items-center text-left underline underline-offset-4 hover:text-gold sm:min-h-0"
+          >
+            Sütibeállítások
+          </button>
+        )
+      }
+    </div>
+  </div>
+</footer>

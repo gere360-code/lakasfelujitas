@@ -1,0 +1,56 @@
+---
+import Logo from './Logo.astro';
+import CallButton from './CallButton.astro';
+import { contact, nav, phoneHref } from '../content/landing';
+---
+
+<header id="top" class="on-dark sticky top-0 z-50 border-b border-cream/12 bg-navy-950">
+  <div class="wrap flex h-16 items-center justify-between gap-3 md:h-20">
+    <Logo />
+
+    <nav aria-label="Fő navigáció" class="hidden md:block">
+      <ul class="flex items-center gap-7 lg:gap-9" role="list">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="inline-flex min-h-11 items-center font-display text-[0.9375rem] font-medium text-cream/90 no-underline hover:text-gold"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-5">
+      <a
+        href={phoneHref}
+        class="hidden min-h-11 items-center font-display text-[0.9375rem] font-semibold whitespace-nowrap text-cream no-underline hover:text-gold lg:inline-flex"
+        data-cta-type="phone"
+        data-cta-location="header">{contact.phoneDisplay}</a
+      >
+      <CallButton location="header" size="sm" shortLabel="Hívás" longFrom="lg" />
+    </div>
+  </div>
+</header>
+
+<!-- Mobilon a belső hivatkozások külön sorban, menü nélkül; a hívásgomb a fejlécben marad. -->
+<nav aria-label="Oldalon belüli navigáció" class="on-dark border-b border-cream/12 bg-navy-950 md:hidden">
+  <ul class="wrap flex min-h-11 flex-wrap items-center justify-between gap-x-3" role="list">
+    {
+      nav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-cream/85 no-underline hover:text-gold"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
