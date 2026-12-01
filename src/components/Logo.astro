@@ -1,0 +1,24 @@
+---
+/*
+ * Ideiglenes szóvédjegy a moodboard alapján (Montserrat).
+ * Ha megérkezik az eredeti vektoros logó, ezt a komponenst kell lecserélni.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<a
+  href="/#top"
+  class:list={['inline-flex min-h-11 items-center gap-2.5 text-cream no-underline', className]}
+  aria-label="PG Property Kft. – főoldal"
+>
+  <span class="font-display text-[1.625rem] leading-none font-extrabold" aria-hidden="true">PG</span>
+  <span class="h-7 w-[1.5px] bg-bronze" aria-hidden="true"></span>
+  <span class="flex flex-col gap-[3px]" aria-hidden="true">
+    <span class="font-display text-[0.8125rem] leading-none font-bold tracking-[0.04em]">PROPERTY KFT.</span>
+    <span class="font-display text-[0.59375rem] leading-none font-semibold tracking-[0.22em] text-gold">LAKÁSFELÚJÍTÁS</span>
+  </span>
+</a>

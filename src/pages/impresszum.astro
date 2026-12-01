@@ -1,0 +1,51 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import PhoneLink from '../components/PhoneLink.astro';
+import EmailLink from '../components/EmailLink.astro';
+import { company, hosting } from '../content/landing';
+---
+
+<LegalLayout
+  heading="Impresszum"
+  description="A lakasfelujitasdebrecen.hu üzemeltetőjének, a PG Property Kft.-nek a cégadatai és a tárhelyszolgáltató adatai."
+  path="/impresszum/"
+>
+  <h2>A weboldal üzemeltetője</h2>
+  <dl>
+    <dt>Cégnév</dt>
+    <dd>{company.name}</dd>
+    <dt>Székhely</dt>
+    <dd>{company.seat}</dd>
+    <dt>Cégjegyzékszám</dt>
+    <dd>{company.companyRegNumber}</dd>
+    <dt>Nyilvántartó bíróság</dt>
+    <dd>{company.registryCourt}</dd>
+    <dt>Adószám</dt>
+    <dd>{company.taxNumber}</dd>
+    <dt>Telefon</dt>
+    <dd><PhoneLink location="legal" inline /></dd>
+    <dt>E-mail</dt>
+    <dd><EmailLink location="legal" inline /></dd>
+    <dt>Weboldal</dt>
+    <dd>{company.siteUrl.replace('https://', '')}</dd>
+  </dl>
+
+  <h2>Tárhelyszolgáltató</h2>
+  <dl>
+    <dt>Név</dt>
+    <dd>{hosting.name}</dd>
+    <dt>Szolgáltatás</dt>
+    <dd>{hosting.service}</dd>
+    <dt>Székhely</dt>
+    <dd>{hosting.seat}</dd>
+    <dt>E-mail</dt>
+    <dd><a href={`mailto:${hosting.email}`}>{hosting.email}</a></dd>
+    <dt>Ügyfélszolgálat</dt>
+    <dd><a href={hosting.contactUrl} rel="noopener">{hosting.contactUrl.replace('https://', '')}</a></dd>
+  </dl>
+
+  <h2>Adatkezelés</h2>
+  <p>
+    A személyes adatok kezeléséről az <a href="/adatkezelesi-tajekoztato/">adatkezelési tájékoztatóban</a> olvashat.
+  </p>
+</LegalLayout>

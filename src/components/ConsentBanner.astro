@@ -1,0 +1,118 @@
+---
+/*
+ * Sütisáv: egyenrangú „Elutasítom” / „Elfogadom” gomb, a döntés 12 hónapig érvényes.
+ * A láblécben lévő „Sütibeállítások” gombbal bármikor újra megnyitható.
+ * Hozzájárulás után a telefonos és e-mailes kattintásokat is méri:
+ *  - GTM-módban dataLayer esemény: { event: 'cta_click', cta_type, cta_location }
+ *  - GA4-módban gtag esemény: phone_click / email_click, cta_location paraméterrel.
+ */
+import { trackingConfig, trackingEnabled } from '../content/landing';
+
+const mode = trackingConfig.gtmId ? 'gtm' : 'ga4';
+const buttonClass =
+  'min-h-11 flex-1 rounded-md border border-cream/45 px-5 font-display text-[0.9375rem] font-semibold text-cream hover:border-gold hover:text-gold sm:flex-none';
+---
+
+{
+  trackingEnabled && (
+    <>
+      <div
+        id="suti-sav"
+        class="on-dark fixed inset-x-0 bottom-0 z-[70] border-t border-cream/15 bg-navy-950 text-cream shadow-[0_-8px_24px_rgb(9_24_47/0.35)]"
+        role="region"
+        aria-label="Sütibeállítások"
+        hidden
+      >
+        <div class="wrap flex flex-col gap-4 py-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+          <p class="max-w-[46rem] text-small text-cream/88">
+            Statisztikai és hirdetési sütiket (Google Analytics, Google Ads, Meta Pixel) csak az Ön hozzájárulásával
+            használunk. Részletek az{' '}
+            <a href="/adatkezelesi-tajekoztato/#sutik" class="font-semibold underline underline-offset-4">
+              adatkezelési tájékoztatóban
+            </a>
+            .
+          </p>
+          <div class="flex gap-3">
+            <button type="button" data-consent="denied" class={buttonClass}>
+              Elutasítom
+            </button>
+            <button type="button" data-consent="granted" class={buttonClass}>
+              Elfogadom
+            </button>
+          </div>
+        </div>
+      </div>
+      <script is:inline define:vars={{ mode }}>
+        var KEY = 'pg-suti-hozzajarulas';
+        var bar = document.getElementById('suti-sav');
+        function read() {
+          try {
+            var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+            return saved && Date.now() - saved.t < 31536000000 ? saved.v : null;
+          } catch (e) {
+            return null;
+          }
+        }
+        function clearCookies() {
+          var host = location.hostname.replace(/^www\./, '');
+          document.cookie.split(';').forEach(function (part) {
+            var name = part.split('=')[0].trim();
+            if (!/^(_ga|_gid|_gcl|_fbp|_fbc)/.test(name)) return;
+            ['', '; domain=' + host, '; domain=.' + host].forEach(function (domain) {
+              document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + domain;
+            });
+          });
+        }
+        function apply(value) {
+          try {
+            localStorage.setItem(KEY, JSON.stringify({ v: value, t: Date.now() }));
+          } catch (e) {}
+          if (value === 'granted') {
+            if (window.pgLoadTags) window.pgLoadTags();
+          } else {
+            if (window.gtag) {
+              window.gtag('consent', 'update', {
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                analytics_storage: 'denied',
+              });
+            }
+            clearCookies();
+          }
+          (window.dataLayer = window.dataLayer || []).push({ event: 'consent_update', consent_choice: value });
+        }
+        if (bar) {
+          if (!read()) bar.hidden = false;
+          bar.addEventListener('click', function (event) {
+            var button = event.target.closest('[data-consent]');
+            if (!button) return;
+            apply(button.getAttribute('data-consent'));
+            bar.hidden = true;
+          });
+        }
+        document.querySelectorAll('[data-open-consent]').forEach(function (button) {
+          button.hidden = false;
+          button.addEventListener('click', function () {
+            if (!bar) return;
+            bar.hidden = false;
+            var first = bar.querySelector('button');
+            if (first) first.focus();
+          });
+        });
+        // Telefonos és e-mailes kattintások mérése – csak hozzájárulás után.
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest('[data-cta-type]');
+          if (!link || !window.pgTagsLoaded) return;
+          var type = link.getAttribute('data-cta-type');
+          var place = link.getAttribute('data-cta-location');
+          if (mode === 'gtm') {
+            window.dataLayer.push({ event: 'cta_click', cta_type: type, cta_location: place });
+          } else if (window.gtag) {
+            window.gtag('event', type === 'phone' ? 'phone_click' : 'email_click', { cta_location: place });
+          }
+        });
+      </script>
+    </>
+  )
+}

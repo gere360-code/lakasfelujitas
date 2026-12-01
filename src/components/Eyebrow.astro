@@ -1,0 +1,17 @@
+---
+interface Props {
+  tone?: 'dark' | 'light';
+}
+
+const { tone = 'light' } = Astro.props;
+---
+
+<p
+  class:list={[
+    'flex items-center gap-2.5 font-display text-eyebrow font-semibold uppercase',
+    tone === 'dark' ? 'text-gold' : 'text-navy-900/80',
+  ]}
+>
+  <span class:list={['h-0.5 w-6 flex-none lg:w-7', tone === 'dark' ? 'bg-gold' : 'bg-bronze']} aria-hidden="true"></span>
+  <slot />
+</p>

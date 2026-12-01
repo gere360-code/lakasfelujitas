@@ -1,0 +1,29 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { company } from '../content/landing';
+
+interface Props {
+  heading: string;
+  description: string;
+  path: `/${string}/`;
+  /** Hatálybalépés vagy utolsó módosítás dátuma, ha van. */
+  effectiveDate?: string;
+}
+
+const { heading, description, path, effectiveDate } = Astro.props;
+---
+
+<BaseLayout title={`${heading} | ${company.name}`} description={description} path={path}>
+  <Header />
+  <main id="tartalom" tabindex="-1" class="bg-cream outline-none">
+    <article class="wrap legal py-12 lg:py-20">
+      <h1 class="font-display text-h2 font-bold text-balance">{heading}</h1>
+      {effectiveDate && <p class="legal-meta">Hatályos: {effectiveDate}</p>}
+      <slot />
+      <p class="legal-back"><a href="/">Vissza a főoldalra</a></p>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>

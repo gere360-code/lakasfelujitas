@@ -1,0 +1,85 @@
+---
+import { getImage } from 'astro:assets';
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/source-sans-3';
+// Csak a nyitóképernyő címbetűjét töltjük elő (latin alapkészlet; az ő/ű a latin-ext fájlból érkezik szükség esetén).
+import montserratLatin from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import ConsentHead from '../components/ConsentHead.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import { company, contact, hero, resolvePhoto, seo } from '../content/landing';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Az oldal útvonala a kanonikus URL-hez, pl. „/impresszum/”. */
+  path?: `/${string}`;
+  /** Strukturált cégadat (JSON-LD) – csak a főoldalon. */
+  structuredData?: boolean;
+  /** Keresőkből kizárt oldal (404): noindex, kanonikus URL nélkül. */
+  noindex?: boolean;
+}
+
+const { title = seo.title, description = seo.description, path = '/', structuredData = false, noindex = false } = Astro.props;
+
+const siteUrl = Astro.site ?? new URL(company.siteUrl);
+const canonical = new URL(path, siteUrl).href;
+const home = new URL('/', siteUrl).href;
+
+const heroPhoto = resolvePhoto(hero.photo);
+const ogImage = heroPhoto ? await getImage({ src: heroPhoto.src, width: 1200, format: 'jpg' }) : undefined;
+const ogImageUrl = ogImage ? new URL(ogImage.src, home).href : undefined;
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: company.name,
+  url: home,
+  telephone: contact.phoneE164,
+  email: contact.email,
+  areaServed: company.areaServed,
+  description: seo.description,
+  ...(ogImageUrl ? { image: ogImageUrl } : {}),
+};
+---
+
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#09182f" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="preload" href={montserratLatin} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    {ogImage && <meta property="og:image:alt" content={hero.photo.alt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
+
+    <ConsentHead />
+  </head>
+  <body class="min-h-dvh antialiased">
+    <a
+      href="#tartalom"
+      class="sr-only z-[60] rounded-md bg-gold px-4 py-3 font-display font-semibold text-navy-950 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Ugrás a fő tartalomra
+    </a>
+    <slot />
+    <ConsentBanner />
+  </body>
+</html>

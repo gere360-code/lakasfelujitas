@@ -1,0 +1,12 @@
+# build
+dist/
+.astro/
+
+# függőségek
+node_modules/
+
+# naplók és környezet
+npm-debug.log*
+.env
+.env.*
+.DS_Store

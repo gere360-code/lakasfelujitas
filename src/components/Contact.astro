@@ -1,0 +1,28 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import CallButton from './CallButton.astro';
+import PhoneLink from './PhoneLink.astro';
+import EmailLink from './EmailLink.astro';
+import { anchors, contact, contactSection } from '../content/landing';
+---
+
+<section id={anchors.contact} class="on-dark bg-navy-950 text-cream" aria-labelledby="contact-title">
+  <div class="wrap grid gap-5 pt-14 pb-11 lg:grid-cols-12 lg:items-start lg:gap-x-6 lg:pt-26 lg:pb-22">
+    <div class="lg:col-span-6">
+      <Eyebrow tone="dark">{contactSection.eyebrow}</Eyebrow>
+      <h2 id="contact-title" class="mt-4 font-display text-h2 font-bold text-balance">{contactSection.title}</h2>
+      <p class="mt-4 text-cream/88 lg:text-lead">{contactSection.text}</p>
+      <p class="mt-5 hidden text-cream/72 lg:block">{contact.area}</p>
+    </div>
+
+    <div class="flex flex-col gap-4 lg:col-span-5 lg:col-start-8">
+      <PhoneLink location="contact" class="text-phone-xl text-cream hover:text-gold" />
+      <CallButton location="contact" class="w-full" />
+      <div class="pt-2">
+        <p class="text-small text-cream/72">{contactSection.emailLabel}</p>
+        <EmailLink location="contact" tone="dark" />
+      </div>
+      <p class="text-small text-cream/72 lg:hidden">{contact.area}.</p>
+    </div>
+  </div>
+</section>

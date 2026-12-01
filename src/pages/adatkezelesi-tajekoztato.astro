@@ -1,0 +1,267 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import PhoneLink from '../components/PhoneLink.astro';
+import EmailLink from '../components/EmailLink.astro';
+import { company, hosting, privacyNotice } from '../content/landing';
+---
+
+<LegalLayout
+  heading="Adatkezelési tájékoztató"
+  description="Hogyan kezeli a PG Property Kft. az ajánlatkérés, a felújítás és a weboldal használata során megadott személyes adatokat."
+  path="/adatkezelesi-tajekoztato/"
+  effectiveDate={privacyNotice.effectiveDate}
+>
+  <p>
+    Ebben a tájékoztatóban leírjuk, milyen személyes adatokat kezelünk, amikor felhív minket, e-mailt ír, felújítást
+    rendel, vagy meglátogatja a weboldalunkat. Leírjuk azt is, meddig őrizzük az adatokat, kik férhetnek hozzájuk, és
+    milyen jogai vannak. A tájékoztató az Európai Unió általános adatvédelmi rendelete (GDPR, (EU) 2016/679 rendelet)
+    és az információs önrendelkezési jogról szóló 2011. évi CXII. törvény (Infotv.) alapján készült.
+  </p>
+
+  <h2 id="adatkezelo">1. Ki kezeli az adatait?</h2>
+  <dl>
+    <dt>Adatkezelő</dt>
+    <dd>{company.name}</dd>
+    <dt>Székhely</dt>
+    <dd>{company.seat}</dd>
+    <dt>Cégjegyzékszám</dt>
+    <dd>{company.companyRegNumber}</dd>
+    <dt>Adószám</dt>
+    <dd>{company.taxNumber}</dd>
+    <dt>Telefon</dt>
+    <dd><PhoneLink location="legal" inline /></dd>
+    <dt>E-mail</dt>
+    <dd><EmailLink location="legal" inline /></dd>
+  </dl>
+  <p>
+    Adatvédelmi tisztviselő kijelölésére nem vagyunk kötelesek, ezért nem jelöltünk ki. Adatvédelmi kérdésben a fenti
+    elérhetőségeken fordulhat hozzánk.
+  </p>
+
+  <h2 id="ajanlatkeres">2. Ajánlatkérés és a helyszíni felmérés egyeztetése</h2>
+  <p>Amikor telefonon vagy e-mailben megkeres minket, az alábbi adatokat kezeljük.</p>
+  <dl>
+    <dt>Kezelt adatok</dt>
+    <dd>
+      Név, telefonszám, e-mail-cím, a felújítandó ingatlan címe, a tervezett munka leírása, valamint az Ön által
+      küldött fotók.
+    </dd>
+    <dt>Cél</dt>
+    <dd>Kapcsolattartás, a helyszíni felmérés időpontjának egyeztetése és a tételes ajánlat elkészítése.</dd>
+    <dt>Jogalap</dt>
+    <dd>A szerződés megkötését megelőzően, az Ön kérésére tett lépések [GDPR 6. cikk (1) bekezdés b) pont].</dd>
+    <dt>Megőrzés</dt>
+    <dd>
+      Ha nem jön létre szerződés, az utolsó kapcsolatfelvételtől számított 1 évig, utána töröljük. Ha szerződést
+      kötünk, a 3. pont szerint kezeljük tovább.
+    </dd>
+  </dl>
+
+  <h2 id="kivitelezes">3. Szerződés, kivitelezés és garancia</h2>
+  <dl>
+    <dt>Kezelt adatok</dt>
+    <dd>
+      Név, lakcím vagy számlázási cím, telefonszám, e-mail-cím, a felújított ingatlan címe, a szerződés és az elvégzett
+      munka adatai, a munkáról készült fotók.
+    </dd>
+    <dt>Cél</dt>
+    <dd>A szerződés megkötése és teljesítése, kapcsolattartás a kivitelezés alatt, garanciális ügyintézés.</dd>
+    <dt>Jogalap</dt>
+    <dd>
+      A szerződés teljesítése [GDPR 6. cikk (1) bekezdés b) pont]. A szerződésből eredő igények érvényesítése és
+      védelme érdekében a jogos érdekünk [GDPR 6. cikk (1) bekezdés f) pont].
+    </dd>
+    <dt>Megőrzés</dt>
+    <dd>
+      A szerződés teljesítésétől számított 5 évig, a Polgári Törvénykönyv (2013. évi V. törvény) 6:22. §-a szerinti
+      általános elévülési időig.
+    </dd>
+  </dl>
+
+  <h2 id="szamlazas">4. Számlázás és könyvelés</h2>
+  <dl>
+    <dt>Kezelt adatok</dt>
+    <dd>Név, számlázási cím, adószám (ha van), a számla adatai.</dd>
+    <dt>Cél</dt>
+    <dd>Számla kiállítása, a számviteli és adózási kötelezettségek teljesítése.</dd>
+    <dt>Jogalap</dt>
+    <dd>
+      Jogi kötelezettség teljesítése [GDPR 6. cikk (1) bekezdés c) pont], az általános forgalmi adóról szóló 2007. évi
+      CXXVII. törvény és a számvitelről szóló 2000. évi C. törvény alapján.
+    </dd>
+    <dt>Megőrzés</dt>
+    <dd>A számviteli bizonylatokat a számvitelről szóló törvény 169. §-a alapján 8 évig őrizzük meg.</dd>
+  </dl>
+
+  <h2 id="naplo">5. A weboldal látogatása – szervernaplók</h2>
+  <p>
+    A weboldalt a {hosting.name} {hosting.service} szolgáltatása szolgálja ki. A GitHub a weboldal látogatóinak
+    IP-címét biztonsági célból naplózza és tárolja, akkor is, ha a látogató nem GitHub-felhasználó. Ezt a naplózást a
+    GitHub saját adatkezelőként, a
+    <a href={hosting.privacyUrl} rel="noopener">GitHub adatvédelmi nyilatkozata</a> szerint végzi; a naplókhoz mi nem
+    férünk hozzá.
+  </p>
+  <dl>
+    <dt>Kezelt adatok</dt>
+    <dd>IP-cím, valamint a kérés technikai adatai (például a látogatás időpontja és a megnyitott oldal címe).</dd>
+    <dt>Cél</dt>
+    <dd>A weboldal biztonságos működése és a visszaélések megelőzése.</dd>
+    <dt>Jogalap</dt>
+    <dd>A weboldal biztonságos üzemeltetéséhez fűződő jogos érdek [GDPR 6. cikk (1) bekezdés f) pont].</dd>
+    <dt>Megőrzés</dt>
+    <dd>A GitHub adatvédelmi nyilatkozatában meghatározott ideig.</dd>
+  </dl>
+
+  <h2 id="sutik">6. Sütik és mérőkódok</h2>
+  <p>
+    Statisztikai és hirdetési sütiket csak az Ön hozzájárulásával helyezünk el a böngészőjében, az elektronikus
+    hírközlésről szóló 2003. évi C. törvény 155. § (4) bekezdése és a GDPR 6. cikk (1) bekezdés a) pontja alapján. A
+    weboldal első megnyitásakor megjelenő sávban egyenrangú gombokkal elfogadhatja vagy elutasíthatja ezeket.
+    Döntését bármikor megváltoztathatja a lábléc „Sütibeállítások” gombjával. A hozzájárulás visszavonása nem érinti a
+    visszavonás előtti adatkezelés jogszerűségét.
+  </p>
+
+  <h3>Szükséges tárolás</h3>
+  <ul>
+    <li>
+      <strong>pg-suti-hozzajarulas</strong> (a böngésző helyi tárolója): megjegyzi, hogy elfogadta vagy elutasította-e a
+      sütiket, hogy a sáv ne jelenjen meg minden oldalbetöltéskor. Megőrzés: 12 hónap. Ehhez nem kell hozzájárulás,
+      mert a választása rögzítéséhez feltétlenül szükséges.
+    </li>
+  </ul>
+
+  <h3>Statisztikai sütik – csak hozzájárulással</h3>
+  <ul>
+    <li>
+      <strong>Google Analytics 4</strong> (_ga, _ga_&lt;azonosító&gt; sütik, megőrzés: legfeljebb 2 év). Célja annak
+      mérése, hogyan használják a látogatók a weboldalt, például hány látogató érkezik és mely oldalakat nézik meg.
+    </li>
+  </ul>
+
+  <h3>Hirdetési sütik – csak hozzájárulással</h3>
+  <ul>
+    <li>
+      <strong>Google Ads konverziómérés</strong> (például _gcl_au süti, megőrzés: legfeljebb 90 nap). Célja annak
+      mérése, hogy a Google-hirdetéseinkből érkező látogatók közül hányan hívnak fel minket vagy írnak nekünk.
+    </li>
+    <li>
+      <strong>Meta Pixel</strong> (például _fbp süti, megőrzés: legfeljebb 90 nap). Célja a Facebook- és
+      Instagram-hirdetéseink hatékonyságának mérése, és hogy hirdetéseinket a weboldalunkat már meglátogatók is
+      láthassák.
+    </li>
+  </ul>
+  <p>
+    A mérőkódokat a Google Tag Manager tölti be, de csak az Ön hozzájárulása után. Hozzájárulás nélkül a weboldal
+    nem kapcsolódik a Google és a Meta szervereihez, és nem helyez el statisztikai vagy hirdetési sütit.
+    Hozzájárulás esetén azt is mérjük, ha a telefonszámra vagy az e-mail-címre kattint, és hogy ez az oldal melyik
+    részén történt, így látjuk, honnan érkeznek a megkeresések. A Meta Pixel használatakor az adatok gyűjtésében és a Meta részére történő
+    továbbításában a Meta Platforms Ireland Limiteddel közös adatkezelők vagyunk [GDPR 26. cikk]. A további
+    adatkezelésért a Meta felel. A Google és a Meta adatkezeléséről a
+    <a href="https://policies.google.com/privacy?hl=hu" rel="noopener">Google adatvédelmi irányelveiben</a> és a
+    <a href="https://www.facebook.com/privacy/policy/" rel="noopener">Meta adatvédelmi szabályzatában</a> olvashat.
+  </p>
+
+  <h2 id="cimzettek">7. Kik férhetnek hozzá az adataihoz?</h2>
+  <p>
+    Személyes adatait nem adjuk el, és nem adjuk át harmadik félnek reklámcélra. Az adatokhoz csak az alábbi
+    szolgáltatók és partnerek férnek hozzá, a feladatukhoz szükséges mértékben.
+  </p>
+  <ul>
+    <li>
+      <strong>{hosting.name}</strong> ({hosting.seat}, {hosting.email}): a weboldal tárhelyszolgáltatója
+      ({hosting.service}); a látogatók IP-címét saját adatkezelőként naplózza (lásd az 5. pontot).
+    </li>
+    <li>
+      <strong>Microsoft Ireland Operations Limited</strong> (One Microsoft Place, South County Business Park,
+      Leopardstown, Dublin 18, D18 P521, Írország): a céges e-mail-fiók (Microsoft 365) szolgáltatója (adatfeldolgozó).
+    </li>
+    <li>
+      <strong>Külső könyvelőnk</strong>: a számviteli és adózási feladatok ellátásához (adatfeldolgozó).
+    </li>
+    <li>
+      <strong>Online számlázó program szolgáltatója</strong>: a számlák kiállításához és tárolásához (adatfeldolgozó).
+    </li>
+    <li>
+      <strong>Alvállalkozóink</strong> (szakági kivitelezők, például villanyszerelő vagy burkoló): a munka elvégzéséhez
+      szükséges adatokat kapják meg, jellemzően a nevét, telefonszámát és az ingatlan címét.
+    </li>
+    <li>
+      <strong>Nemzeti Adó- és Vámhivatal</strong>: a kiállított számlák adatait jogszabály alapján továbbítjuk.
+    </li>
+    <li>
+      <strong>Google Ireland Limited</strong> (Gordon House, Barrow Street, Dublin 4, D04 E5W5, Írország): Google Tag
+      Manager, Google Analytics és Google Ads, kizárólag hozzájárulás esetén.
+    </li>
+    <li>
+      <strong>Meta Platforms Ireland Limited</strong> (Merrion Road, Dublin 4, D04 X2K5, Írország): Meta Pixel,
+      kizárólag hozzájárulás esetén.
+    </li>
+  </ul>
+  <p>Az adatfeldolgozók pontos nevét és elérhetőségét kérésére megadjuk.</p>
+
+  <h2 id="tovabbitas">8. Adattovábbítás az Európai Unión kívülre</h2>
+  <p>
+    A weboldal tárhelyszolgáltatója, a {hosting.name} az Egyesült Államokban működik, ezért a weboldal megnyitásakor a
+    látogató IP-címe oda is eljut. A Google, a Microsoft és a Meta az adatokat az Egyesült Államokban működő
+    anyavállalatuk részére is továbbíthatja. Ennek alapja az Európai Bizottság (EU) 2023/1795 végrehajtási határozata
+    (EU–USA adatvédelmi keretrendszer), illetve az Európai Bizottság által elfogadott általános adatvédelmi kikötések.
+  </p>
+
+  <h2 id="jogok">9. Az Ön jogai</h2>
+  <p>Az adatkezeléssel kapcsolatban Önt a következő jogok illetik meg:</p>
+  <ul>
+    <li><strong>Hozzáférés:</strong> tájékoztatást kérhet arról, milyen adatait kezeljük, és másolatot kérhet róluk.</li>
+    <li><strong>Helyesbítés:</strong> kérheti a pontatlan adatok javítását vagy a hiányosak kiegészítését.</li>
+    <li>
+      <strong>Törlés:</strong> kérheti adatai törlését, ha az adatkezelés már nem szükséges, vagy ha jogszabály nem
+      kötelez a megőrzésükre.
+    </li>
+    <li><strong>Korlátozás:</strong> kérheti, hogy bizonyos esetekben csak tároljuk az adatokat, de ne használjuk őket.</li>
+    <li>
+      <strong>Adathordozhatóság:</strong> a szerződés vagy hozzájárulás alapján kezelt adatait géppel olvasható
+      formában kikérheti.
+    </li>
+    <li><strong>Tiltakozás:</strong> a jogos érdekünkön alapuló adatkezelés ellen tiltakozhat.</li>
+    <li>
+      <strong>Hozzájárulás visszavonása:</strong> a sütikhez adott hozzájárulását bármikor visszavonhatja a
+      „Sütibeállítások” gombbal.
+    </li>
+  </ul>
+  <p>
+    Kérését az 1. pontban megadott elérhetőségeken jelezheti. Legkésőbb egy hónapon belül válaszolunk. Ez a határidő
+    indokolt esetben két hónappal meghosszabbítható, erről a meghosszabbítás okával együtt tájékoztatjuk. Önről
+    automatizált döntést nem hozunk. A hirdetési platformok a saját szabályzatuk szerint profilalkotást végezhetnek,
+    erről a 6. pontban hivatkozott tájékoztatóikban olvashat.
+  </p>
+
+  <h2 id="jogorvoslat">10. Jogorvoslat</h2>
+  <p>
+    Ha úgy gondolja, hogy adatai kezelése sérti a jogszabályokat, kérjük, először forduljon hozzánk. Panaszt tehet a
+    Nemzeti Adatvédelmi és Információszabadság Hatóságnál is:
+  </p>
+  <dl>
+    <dt>Név</dt>
+    <dd>Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)</dd>
+    <dt>Cím</dt>
+    <dd>1055 Budapest, Falk Miksa utca 9–11.</dd>
+    <dt>Postacím</dt>
+    <dd>1363 Budapest, Pf. 9.</dd>
+    <dt>Telefon</dt>
+    <dd>+36 1 391 1400</dd>
+    <dt>E-mail</dt>
+    <dd><a href="mailto:ugyfelszolgalat@naih.hu">ugyfelszolgalat@naih.hu</a></dd>
+    <dt>Honlap</dt>
+    <dd><a href="https://naih.hu" rel="noopener">naih.hu</a></dd>
+  </dl>
+  <p>
+    Jogai megsértése esetén bírósághoz is fordulhat. A pert választása szerint a lakóhelye vagy tartózkodási helye
+    szerinti törvényszék előtt is megindíthatja.
+  </p>
+
+  <h2 id="biztonsag">11. Adatbiztonság és módosítás</h2>
+  <p>
+    Az adatokhoz csak azok férnek hozzá, akiknek a feladatuk ellátásához szükséges. Az adatokat jelszóval védett
+    rendszerekben tároljuk. A tájékoztatót jogszabályváltozás vagy új adatkezelés esetén frissítjük. Mindig az ezen az
+    oldalon közzétett változat a hatályos.
+  </p>
+</LegalLayout>

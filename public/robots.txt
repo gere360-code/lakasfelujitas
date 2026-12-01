@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lakasfelujitasdebrecen.hu/sitemap-index.xml

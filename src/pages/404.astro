@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CallButton from '../components/CallButton.astro';
+import { company } from '../content/landing';
+---
+
+<BaseLayout
+  title={`Az oldal nem található | ${company.name}`}
+  description="A keresett oldal nem található. Lakásfelújítás Debrecenben – hívjon ingyenes helyszíni felmérésért."
+  path="/404/"
+  noindex
+>
+  <Header />
+  <main id="tartalom" tabindex="-1" class="bg-cream outline-none">
+    <div class="wrap py-16 lg:py-26">
+      <h1 class="max-w-[36rem] font-display text-h2 font-bold text-balance">Ez az oldal nem található</h1>
+      <p class="mt-4 max-w-[36rem] text-navy-900/88">
+        Lehet, hogy elírás van a címben, vagy az oldal már nem létezik. A felújításról mindent a főoldalon talál.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+        <a
+          href="/"
+          class="inline-flex min-h-14 items-center justify-center rounded-md border border-navy-950 px-6 font-display font-semibold text-navy-950 no-underline hover:bg-navy-950 hover:text-cream"
+        >
+          Vissza a főoldalra
+        </a>
+        <CallButton location="legal" variant="navy" />
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
