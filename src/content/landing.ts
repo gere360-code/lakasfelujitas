@@ -65,7 +65,7 @@ export const privacyNotice = {
 export const seo = {
   title: 'Lakásfelújítás Debrecenben – fürdőszoba és teljes lakás | PG Property Kft.',
   description:
-    'Lakásfelújítás Debrecenben és 50 km-es körzetében: fürdőszoba, teljes panellakás, kisebb munkák. Ingyenes helyszíni felmérés, tételes írásos ajánlat.',
+    'Lakásfelújítás Debrecenben és 50 km-es körzetében: fürdőszoba, teljes lakás, családi ház, kisebb munkák. Ingyenes helyszíni felmérés, tételes írásos ajánlat.',
 } as const;
 
 /* ------------------------------------------------------------------
@@ -195,14 +195,18 @@ export const services: ServicesContent = {
       title: 'Fürdőszoba-felújítás',
       text: 'Komplett felújítás bontással, vízszereléssel, burkolással és a szaniterek beépítésével. A fürdőszobát önállóan is felújítjuk.',
       photo: {
-        file: 'csaladi-haz-135m2-furdo-kesz',
-        alt: 'Elkészült fürdőszoba márványhatású falburkolattal és beépített káddal',
+        file: 'furdo-zuhanyzos-kesz',
+        alt: 'Felújított fürdőszoba sötét, nagylapos falburkolattal, üvegfalas zuhanyzóval, ovális tükörrel és fehér mosdószekrénnyel',
         label: 'Elkészült',
       },
     },
     {
-      title: 'Teljes panellakás-felújítás',
+      title: 'Teljes lakásfelújítás',
       text: 'Panel- és téglalakások teljes felújítása egy kézben. Önnek nem kell külön szakembereket keresnie és a munkájukat összehangolnia.',
+    },
+    {
+      title: 'Családi házak teljes körű felújítása',
+      text: 'Családi házak belső terének teljes felújítása a falbontástól és az új padlórétegrendtől a villanyhálózaton át a burkolásig és a festésig, egy kézben összehangolva.',
     },
     {
       title: 'Befektetési célú lakások',
@@ -216,7 +220,7 @@ export const services: ServicesContent = {
   phasesTitle: 'Munkafázisok egy kézben',
   phases: [
     { title: 'Bontás és előkészítés', text: 'Régi burkolatok, szaniterek és belső elemek bontása, a terület előkészítése.' },
-    { title: 'Vízszerelés', text: 'Vizes kiállások, csőcserék, fürdőszobai és konyhai előkészítés.' },
+    { title: 'Vízszerelés', text: 'Vízkiállások, csőcserék, fürdőszobai és konyhai előkészítés.' },
     { title: 'Villanyszerelés', text: 'Új vezetékek, kapcsolók, konnektorok és lámpakiállások.' },
     { title: 'Burkolás', text: 'Hideg- és melegburkolat fürdőszobában, konyhában és a lakás többi részében.' },
     { title: 'Faljavítás és glettelés', text: 'Falhibák javítása, glettelés és csiszolás festés előtt.' },
@@ -271,7 +275,7 @@ export const references: readonly Reference[] = [
     layout: 'featured',
     photos: [
       { file: 'csaladi-haz-135m2-bontas', alt: 'Családi ház belső tere bontás közben, felbontott padlóval', label: 'Bontás közben' },
-      { file: 'csaladi-haz-135m2-furdo-kesz', alt: 'Elkészült fürdőszoba márványhatású falburkolattal és beépített káddal', label: 'Elkészült' },
+      { file: 'csaladi-haz-135m2-furdo-kesz', alt: 'Elkészült fürdőszoba márványhatású fehér falburkolattal, sötét padlóval, dupla mosdóval és beépített káddal', label: 'Elkészült' },
     ],
   },
   {
@@ -299,7 +303,7 @@ export const references: readonly Reference[] = [
     layout: 'half',
     photos: [
       { file: 'furdo-gazkazan-elotte', alt: 'Régi fürdőszoba két fali gázkészülékkel és mosdóval, felújítás előtt', label: 'Előtte' },
-      { file: 'furdo-gazkazan-bontas', alt: 'Fürdőszoba bontás közben, új falazással és szabadon álló csövekkel', label: 'Bontás közben' },
+      { file: 'furdo-gazkazan-bontas', alt: 'Fürdőszoba felújítás közben, új falazással és szabadon álló csövekkel', label: 'Felújítás közben' },
     ],
   },
   {
