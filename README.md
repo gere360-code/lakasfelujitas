@@ -11,3 +11,4 @@ Statikusan generált lakásfelújítási oldal (Astro 5, TypeScript, Tailwind CS
 - Jogi oldalak: `src/pages/impresszum.astro`, `src/pages/adatkezelesi-tajekoztato.astro`; adataik a `company`, `hosting` és `privacyNotice` objektumban. Tárhely: GitHub Pages (a Rackhostnál csak a domain van).
 - Mérés: `tracking.gtmId` (most: `GTM-N97BFWZD`). A kódok csak a sütisávban adott hozzájárulás után töltődnek be (Consent Mode v2). Minden `tel:` és `mailto:` link `data-cta-type` és `data-cta-location` attribútumot kap; kattintáskor `cta_click` esemény megy a dataLayerbe (GA4-ben `phone_click` / `email_click`).
 - A sitemap automatikusan készül (`/sitemap-index.xml`); a kanonikus URL a `site` beállításból jön (`astro.config.mjs`).
+- Google Search Console: a `public/google7ea9be3e7b35c98b.html` fájl igazolja a tulajdonjogot – ne töröld.
