@@ -7,7 +7,7 @@ export const contact = {
   phoneDisplay: '+36 20 408 6331',
   phoneE164: '+36204086331',
   email: 'hello@lakasfelujitasdebrecen.hu',
-  area: 'Debrecen és 50 km-es körzete, valamint Nyíregyháza',
+  area: 'Hajdú-Bihar megye és Nyíregyháza',
 } as const;
 
 export const phoneHref = `tel:${contact.phoneE164}`;
@@ -16,7 +16,7 @@ export const emailHref = `mailto:${contact.email}?subject=${encodeURIComponent('
 export const company = {
   name: 'PG Property Kft.',
   siteUrl: 'https://lakasfelujitasdebrecen.hu',
-  areaServed: ['Debrecen', 'Debrecen 50 km-es körzete', 'Nyíregyháza'],
+  areaServed: ['Debrecen', 'Hajdú-Bihar megye', 'Nyíregyháza'],
   /* Impresszum (Ekertv. 4. §) és adatkezelési tájékoztató adatai */
   seat: '4032 Debrecen, Görgey utca 12. 9/75.',
   companyRegNumber: '09-09-038128',
@@ -65,7 +65,7 @@ export const privacyNotice = {
 export const seo = {
   title: 'Lakásfelújítás Debrecenben – fürdőszoba és teljes lakás | PG Property Kft.',
   description:
-    'Lakásfelújítás Debrecenben és 50 km-es körzetében: fürdőszoba, teljes lakás, családi ház, kisebb munkák. Ingyenes helyszíni felmérés, tételes írásos ajánlat.',
+    'Lakásfelújítás Debrecenben, Hajdú-Bihar megyében és Nyíregyházán: fürdőszoba, teljes lakás, családi ház. Ingyenes felmérés, tételes írásos ajánlat.',
 } as const;
 
 /* ------------------------------------------------------------------
@@ -145,7 +145,7 @@ export interface HeroContent {
 }
 
 export const hero: HeroContent = {
-  eyebrow: 'Debrecen és 50 km-es körzete',
+  eyebrow: 'Hajdú-Bihar megye és Nyíregyháza',
   title: 'Teljes körű lakásfelújítás Debrecenben',
   lead: 'A kisebb munkáktól a fürdőszoba és a teljes lakás felújításáig vállalunk kivitelezést, tételes írásos ajánlattal, számlával és garanciával.',
   ctaLabel: 'Hívás felmérésért',
@@ -375,7 +375,7 @@ export const faqIntro = {
 } as const;
 
 export const faq: readonly FaqItem[] = [
-  { question: 'Hol vállalnak munkát?', answer: 'Debrecenben és 50 km-es körzetében, valamint Nyíregyházán.' },
+  { question: 'Hol vállalnak munkát?', answer: 'Debrecenben és Hajdú-Bihar megye településein, valamint Nyíregyházán.' },
   {
     question: 'Kérhető csak fürdőszoba-felújítás?',
     answer: 'Igen. A fürdőszobát önállóan is felújítjuk: bontással, vízszereléssel, burkolással és a szaniterek beépítésével.',
