@@ -39,13 +39,13 @@ import { contact, nav, phoneHref } from '../content/landing';
 
 <!-- Mobilon a belső hivatkozások külön sorban, menü nélkül; a hívásgomb a fejlécben marad. -->
 <nav aria-label="Oldalon belüli navigáció" class="on-dark border-b border-cream/12 bg-navy-950 md:hidden">
-  <ul class="wrap flex min-h-11 flex-wrap items-center justify-between gap-x-3" role="list">
+  <ul class="wrap flex min-h-11 flex-wrap items-center justify-between gap-x-3 max-[359px]:gap-x-2" role="list">
     {
       nav.map((item) => (
         <li>
           <a
             href={item.href}
-            class="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-cream/85 no-underline hover:text-gold"
+            class="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-cream/85 no-underline hover:text-gold max-[359px]:text-[0.875rem]"
           >
             {item.label}
           </a>
