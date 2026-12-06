@@ -73,7 +73,7 @@ export const seo = {
  * data-cta-location attribútumot kap (GTM-ben szűrhető).
  * ------------------------------------------------------------------ */
 export type CtaType = 'phone' | 'email';
-export type CtaLocation = 'header' | 'hero' | 'references' | 'faq' | 'contact' | 'footer' | 'legal';
+export type CtaLocation = 'header' | 'hero' | 'references' | 'prices' | 'faq' | 'contact' | 'footer' | 'legal';
 
 export interface NavItem {
   /** A „/#…” alak a jogi aloldalakról is a főoldal megfelelő szakaszára vezet. */
@@ -86,6 +86,7 @@ export const anchors = {
   services: 'szolgaltatasok',
   references: 'referenciak',
   process: 'folyamat',
+  prices: 'arak',
   faq: 'gyik',
   contact: 'kapcsolat',
 } as const;
@@ -93,6 +94,7 @@ export const anchors = {
 export const nav: readonly NavItem[] = [
   { href: `/#${anchors.services}`, label: 'Szolgáltatások' },
   { href: `/#${anchors.references}`, label: 'Referenciák' },
+  { href: `/#${anchors.prices}`, label: 'Árak' },
   { href: `/#${anchors.contact}`, label: 'Kapcsolat' },
 ];
 
@@ -356,6 +358,43 @@ export const processSteps: readonly ProcessStep[] = [
     label: '3. lépés',
     title: 'Kivitelezés és átadás',
     text: 'Az elfogadott ajánlat alapján szerződést kötünk és elvégezzük a munkát. Az átadáskor számlát és garanciát adunk.',
+  },
+];
+
+/* ------------------------------------------------------------------
+ * Irányárak – Zsolt által megadott számok (2026. 12. 06.), bruttó,
+ * anyaggal együtt. Új számot csak Zsolt jóváhagyásával írjunk ide.
+ * ------------------------------------------------------------------ */
+export interface PriceItem {
+  title: string;
+  price: string;
+  note: string;
+}
+
+export const pricesIntro = {
+  eyebrow: 'Árak',
+  title: 'Mennyibe kerül a felújítás?',
+  intro: 'Irányárak a korábbi munkáink alapján, hogy előre lássa, mire számíthat.',
+  footnote:
+    'Az árak bruttó összegek, és az anyagot is tartalmazzák. A végső ár a felújítás méretétől, az ingatlan állapotától és a választott anyagoktól függ, ezért a helyszíni felmérés után tételes írásos ajánlatot adunk.',
+  ctaText: 'Pontos árért kérjen ingyenes felmérést:',
+} as const;
+
+export const priceItems: readonly PriceItem[] = [
+  {
+    title: 'Fürdőszoba-felújítás',
+    price: '2–4 millió Ft',
+    note: 'Komplett felújítás bontással, gépészettel, burkolással és a szaniterekkel, a fürdőszoba méretétől és a kivitel szintjétől függően.',
+  },
+  {
+    title: 'Teljes lakásfelújítás',
+    price: '300–400 ezer Ft/m²',
+    note: 'Közepes kivitelben, konyhabútorral.',
+  },
+  {
+    title: 'Családi ház belső felújítása',
+    price: 'kb. 400 ezer Ft/m²',
+    note: 'Teljes belső felújítás, nyílászárócsere nélkül.',
   },
 ];
 
