@@ -1,9 +1,5 @@
 ---
 import { getImage } from 'astro:assets';
-import '@fontsource-variable/montserrat';
-import '@fontsource-variable/source-sans-3';
-// Csak a nyitóképernyő címbetűjét töltjük elő (latin alapkészlet; az ő/ű a latin-ext fájlból érkezik szükség esetén).
-import montserratLatin from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import ConsentHead from '../components/ConsentHead.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
@@ -35,6 +31,7 @@ const organization = {
   '@type': 'HomeAndConstructionBusiness',
   name: company.name,
   url: home,
+  logo: new URL('/logo.png', home).href,
   telephone: contact.phoneE164,
   email: contact.email,
   areaServed: company.areaServed,
@@ -51,12 +48,16 @@ const organization = {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#09182f" />
     <meta name="generator" content={Astro.generator} />
 
-    <link rel="preload" href={montserratLatin} as="font" type="font/woff2" crossorigin />
+    <!-- Csak a nyitóképernyő címbetűjét töltjük elő (Poppins 700, latin alapkészlet). -->
+    <link rel="preload" href="/fonts/poppins/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="hu_HU" />

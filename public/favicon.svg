@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#09182F"/>
-  <rect x="14" y="48" width="36" height="3" fill="#AA7B45"/>
-  <text x="32" y="40" text-anchor="middle" font-family="Montserrat, Arial, Helvetica, sans-serif" font-weight="800" font-size="26" fill="#F4E7D7">PG</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.11 -17.765 170 170">
+  <rect x="-36.11" y="-17.765" width="170" height="170" fill="#102343"/>
+  <polygon fill="#ffffff" points="97.78 48.89 97.78 55 48.89 55 48.89 55.01 42.77 48.9 48.89 48.9 48.89 48.89 73.33 48.89 48.89 24.44 24.44 48.89 0 73.33 0 48.89 48.89 0 97.78 48.89"/>
+  <polygon fill="#aa7b45" points="79.45 85.58 97.78 85.58 97.78 110.03 73.33 134.47 0 134.47 0 85.58 24.44 61.14 97.78 61.14 91.66 67.25 91.66 67.25 24.44 67.25 24.44 110.03 91.66 110.03 91.66 91.7 91.67 91.7 91.68 91.69 73.33 91.69 79.45 85.58"/>
 </svg>
