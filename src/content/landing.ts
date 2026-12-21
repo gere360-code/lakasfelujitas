@@ -160,7 +160,7 @@ export interface HeroContent {
 export const hero: HeroContent = {
   eyebrow: 'Hajdú-Bihar megye és Nyíregyháza',
   title: 'Teljes körű felújítás és kivitelezés',
-  lead: 'A kisebb munkáktól a teljes lakás és ház felújításáig vállalunk kivitelezést, tételes írásos ajánlattal, számlával és garanciával.',
+  lead: 'A kisebb munkáktól a teljes lakás és ház felújításáig vállalunk kivitelezést, tételes írásos ajánlattal, számlával és garanciával Debrecenben, Hajdú-Bihar megyében és Nyíregyházán.',
   ctaLabel: 'Hívás felmérésért',
   ctaNote: 'Ingyenes helyszíni felmérés, telefonos időpont-egyeztetéssel.',
   emailLabel: 'Ajánlatkérés e-mailben',
