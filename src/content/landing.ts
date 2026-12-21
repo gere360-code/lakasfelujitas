@@ -59,7 +59,7 @@ export const trackingEnabled = Boolean(trackingConfig.gtmId || trackingConfig.ga
 
 export const privacyNotice = {
   /** A tájékoztató hatálybalépésének napja – publikáláskor frissítendő. */
-  effectiveDate: '2026. december 4.',
+  effectiveDate: '2026. december 21.',
 } as const;
 
 export const seo = {
