@@ -159,8 +159,8 @@ export interface HeroContent {
 
 export const hero: HeroContent = {
   eyebrow: 'Hajdú-Bihar megye és Nyíregyháza',
-  title: 'Teljes körű lakásfelújítás Debrecenben',
-  lead: 'A kisebb munkáktól a fürdőszoba és a teljes lakás felújításáig vállalunk kivitelezést, tételes írásos ajánlattal, számlával és garanciával.',
+  title: 'Teljes körű felújítás és kivitelezés',
+  lead: 'A kisebb munkáktól a teljes lakás és ház felújításáig vállalunk kivitelezést, tételes írásos ajánlattal, számlával és garanciával.',
   ctaLabel: 'Hívás felmérésért',
   ctaNote: 'Ingyenes helyszíni felmérés, telefonos időpont-egyeztetéssel.',
   emailLabel: 'Ajánlatkérés e-mailben',
@@ -194,7 +194,6 @@ export interface ServicesContent {
   main: readonly Service[];
   phasesTitle: string;
   phases: readonly Phase[];
-  phasesNote: string;
 }
 
 export const services: ServicesContent = {
@@ -206,11 +205,6 @@ export const services: ServicesContent = {
     {
       title: 'Fürdőszoba-felújítás',
       text: 'Komplett felújítás bontással, vízszereléssel, burkolással és a szaniterek beépítésével. A fürdőszobát önállóan is felújítjuk.',
-      photo: {
-        file: 'furdo-zuhanyzos-kesz',
-        alt: 'Felújított fürdőszoba sötét, nagylapos falburkolattal, üvegfalas zuhanyzóval, ovális tükörrel és fehér mosdószekrénnyel',
-        label: 'Elkészült',
-      },
     },
     {
       title: 'Teljes lakásfelújítás',
@@ -233,8 +227,12 @@ export const services: ServicesContent = {
     { title: 'Burkolás', text: 'Hideg- és melegburkolat fürdőszobában, konyhában és a lakás többi részében.' },
     { title: 'Faljavítás és glettelés', text: 'Falhibák javítása, glettelés és csiszolás festés előtt.' },
     { title: 'Festés', text: 'Tiszta, igényes festés, az átadás előtti utolsó fázisként.' },
+    { title: 'Nyílászárócsere', text: 'Bejárati ajtó, beltéri ajtók és ablakok cseréje.' },
+    {
+      title: 'Energetikai korszerűsítés',
+      text: 'Hőszigetelés, fűtéskorszerűsítés és más, az energiafelhasználást csökkentő munkák.',
+    },
   ],
-  phasesNote: 'Emellett ajtó- és ablakbeépítést, konyhai burkolást és kiállásokat is vállalunk.',
 };
 
 /* ------------------------------------------------------------------
@@ -293,7 +291,6 @@ export interface ResolvedReference extends Omit<Reference, 'photos'> {
 export const referencesIntro = {
   eyebrow: 'Referenciák',
   title: 'Elkészült felújítások',
-  intro: 'Saját munkáink fotói. Ahol van, a felújítás előtti állapotot is megmutatjuk.',
   ctaTitle: 'Hasonló felújítást tervez?',
   ctaText: 'Hívjon, és egyeztetünk egy ingyenes helyszíni felmérést.',
 } as const;
@@ -483,7 +480,7 @@ export const faq: readonly FaqItem[] = [
 export const contactSection = {
   eyebrow: 'Kapcsolat',
   title: 'Kérjen ingyenes helyszíni felmérést',
-  text: 'Hívjon minket, és egyeztetünk egy időpontot. A felmérés után tételes írásos ajánlatot kap.',
+  text: 'Hívjon minket, és egyeztetünk egy időpontot! A felmérés után tételes írásos ajánlatot kap.',
   emailLabel: 'Ajánlatkérés e-mailben',
 } as const;
 
