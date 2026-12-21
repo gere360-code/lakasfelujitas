@@ -73,7 +73,16 @@ export const seo = {
  * data-cta-location attribútumot kap (GTM-ben szűrhető).
  * ------------------------------------------------------------------ */
 export type CtaType = 'phone' | 'email';
-export type CtaLocation = 'header' | 'hero' | 'references' | 'prices' | 'faq' | 'contact' | 'footer' | 'legal';
+export type CtaLocation =
+  | 'header'
+  | 'hero'
+  | 'trades'
+  | 'references'
+  | 'prices'
+  | 'faq'
+  | 'contact'
+  | 'footer'
+  | 'legal';
 
 export interface NavItem {
   /** A „/#…” alak a jogi aloldalakról is a főoldal megfelelő szakaszára vezet. */
@@ -84,6 +93,8 @@ export interface NavItem {
 /** Stabil horgonyok – a komponensek is ezeket használják. */
 export const anchors = {
   services: 'szolgaltatasok',
+  /** A Szakipari Google Ads-kampány végső URL-je erre mutat: /#szakipari – ne nevezzük át. */
+  trades: 'szakipari',
   references: 'referenciak',
   process: 'folyamat',
   prices: 'arak',
@@ -181,7 +192,6 @@ export interface ServicesContent {
   title: string;
   intro: string;
   main: readonly Service[];
-  smallJobs: { title: string; text: string };
   phasesTitle: string;
   phases: readonly Phase[];
   phasesNote: string;
@@ -215,10 +225,6 @@ export const services: ServicesContent = {
       text: 'Kiadásra vagy eladásra szánt lakások költségtudatos, piacképes felújítása.',
     },
   ],
-  smallJobs: {
-    title: 'Kisebb munkával is kereshet minket.',
-    text: 'Nem csak teljes felújítást vállalunk. Hívjon, és telefonon megbeszéljük, mire van szüksége.',
-  },
   phasesTitle: 'Munkafázisok egy kézben',
   phases: [
     { title: 'Bontás és előkészítés', text: 'Régi burkolatok, szaniterek és belső elemek bontása, a terület előkészítése.' },
@@ -230,6 +236,39 @@ export const services: ServicesContent = {
   ],
   phasesNote: 'Emellett ajtó- és ablakbeépítést, konyhai burkolást és kiállásokat is vállalunk.',
 };
+
+/* ------------------------------------------------------------------
+ * Szakipari munkák önállóan – a Szakipari hirdetések célja (#szakipari).
+ * Szöveg: Zsolt jóváhagyta 2026. 12. 21.
+ * ------------------------------------------------------------------ */
+export interface TradeItem {
+  title: string;
+  text: string;
+}
+
+export const tradesIntro = {
+  eyebrow: 'Szakipari munkák',
+  title: 'Villanyszerelés, burkolás, kőműves munka – önállóan is',
+  intro:
+    'Nem csak teljes felújítást vállalunk. Ha csak egy szakipari munkára van szüksége, azt is elvégezzük Debrecenben és Hajdú-Bihar megyében.',
+  ctaText: 'A munkát telefonon megbeszéljük, és ha kell, kimegyünk felmérni.',
+  ctaLabel: 'Hívás',
+} as const;
+
+export const tradeItems: readonly TradeItem[] = [
+  {
+    title: 'Villanyszerelés',
+    text: 'Új vezetékek, konnektorok, kapcsolók és lámpakiállások kiépítése, a régi vezetékek cseréje lakásban és családi házban.',
+  },
+  {
+    title: 'Burkolás',
+    text: 'Hideg- és melegburkolás fürdőszobában, konyhában és a lakás többi helyiségében, igény szerint a régi burkolat bontásával együtt.',
+  },
+  {
+    title: 'Kőműves munkák',
+    text: 'Falbontás, falazás és vakolás, ajtó- és ablaknyílások kialakítása, kisebb kőműves munkák is.',
+  },
+];
 
 /* ------------------------------------------------------------------
  * Referenciák – csak valódi, elkészült munkák.
