@@ -12,7 +12,7 @@ import { company, hosting, privacyNotice } from '../content/landing';
   effectiveDate={privacyNotice.effectiveDate}
 >
   <p>
-    Ebben a tájékoztatóban leírjuk, milyen személyes adatokat kezelünk, amikor felhív minket, e-mailt ír, kitölti a
+    Ebben a tájékoztatóban leírjuk, milyen személyes adatokat kezelünk, amikor felhív minket, e-mailt ír, visszahívást kér a weboldalunkon, kitölti a
     Facebook-hirdetésünk űrlapját, felújítást rendel, meglátogatja a weboldalunkat vagy a Facebook-oldalunkat. Leírjuk azt is, meddig őrizzük az adatokat, kik férhetnek hozzájuk, és
     milyen jogai vannak. A tájékoztató az Európai Unió általános adatvédelmi rendelete (GDPR, (EU) 2016/679 rendelet)
     és az információs önrendelkezési jogról szóló 2011. évi CXII. törvény (Infotv.) alapján készült.
@@ -40,7 +40,7 @@ import { company, hosting, privacyNotice } from '../content/landing';
 
   <h2 id="ajanlatkeres">2. Ajánlatkérés és a helyszíni felmérés egyeztetése</h2>
   <p>
-    Amikor telefonon, e-mailben vagy a Facebook-hirdetésünkben található űrlapon megkeres minket, az alábbi adatokat
+    Amikor telefonon, e-mailben, a weboldalunk vagy a Facebook-hirdetésünk űrlapján megkeres minket, az alábbi adatokat
     kezeljük.
   </p>
   <dl>
@@ -59,6 +59,14 @@ import { company, hosting, privacyNotice } from '../content/landing';
       kötünk, a 3. pont szerint kezeljük tovább.
     </dd>
   </dl>
+
+  <h3>Visszahívás kérése a weboldalon</h3>
+  <p>
+    A weboldalunk űrlapján a nevét, a telefonszámát, a települést és a munka típusát kérjük, hogy visszahívhassuk. Az
+    adatokat a Formspark űrlapszolgáltatást működtető Trampoline Software SRL adatfeldolgozóként, a megbízásunkból
+    fogadja, tárolja, és e-mailben továbbítja hozzánk. A beküldéssel együtt az IP-címét és az abból becsült helyet is
+    rögzíti, ezeket 12 hónapig őrzi. Az űrlap adatait a fenti célra, jogalapon és megőrzési ideig kezeljük.
+  </p>
 
   <h3>Jelentkezés Facebook-hirdetés űrlapján</h3>
   <p>
@@ -174,7 +182,7 @@ import { company, hosting, privacyNotice } from '../content/landing';
   <p>
     A mérőkódokat a Google Tag Manager tölti be, de csak az Ön hozzájárulása után. Hozzájárulás nélkül a weboldal
     nem kapcsolódik a Google és a Meta szervereihez, és nem helyez el statisztikai vagy hirdetési sütit.
-    Hozzájárulás esetén azt is mérjük, ha a telefonszámra vagy az e-mail-címre kattint, és hogy ez az oldal melyik
+    Hozzájárulás esetén azt is mérjük, ha a telefonszámra vagy az e-mail-címre kattint, vagy visszahívást kér, és hogy ez az oldal melyik
     részén történt, így látjuk, honnan érkeznek a megkeresések. A Meta Pixel használatakor az adatok gyűjtésében és a Meta részére történő
     továbbításában a Meta Platforms Ireland Limiteddel közös adatkezelők vagyunk [GDPR 26. cikk]. A további
     adatkezelésért a Meta felel. A Google és a Meta adatkezeléséről a
@@ -226,6 +234,10 @@ import { company, hosting, privacyNotice } from '../content/landing';
       Leopardstown, Dublin 18, D18 P521, Írország): a céges e-mail-fiók (Microsoft 365) szolgáltatója (adatfeldolgozó).
     </li>
     <li>
+      <strong>Trampoline Software SRL</strong> (Rue de Marsannay-la-Côte 16, 5032 Mazy, Belgium): a weboldal
+      visszahívás-kérő űrlapjának (Formspark) szolgáltatója (adatfeldolgozó).
+    </li>
+    <li>
       <strong>Külső könyvelőnk</strong>: a számviteli és adózási feladatok ellátásához (adatfeldolgozó).
     </li>
     <li>
@@ -253,7 +265,8 @@ import { company, hosting, privacyNotice } from '../content/landing';
   <h2 id="tovabbitas">9. Adattovábbítás az Európai Unión kívülre</h2>
   <p>
     A weboldal tárhelyszolgáltatója, a {hosting.name} az Egyesült Államokban működik, ezért a weboldal megnyitásakor a
-    látogató IP-címe oda is eljut. A Google, a Microsoft és a Meta az adatokat az Egyesült Államokban működő
+    látogató IP-címe oda is eljut. A Formspark az űrlap adatait az Európai Gazdasági Térségben
+    tárolja, de egyes alvállalkozói azon kívül is kezelhetnek adatot. A Google, a Microsoft és a Meta az adatokat az Egyesült Államokban működő
     anyavállalatuk részére is továbbíthatja. Ennek alapja az Európai Bizottság (EU) 2023/1795 végrehajtási határozata
     (EU–USA adatvédelmi keretrendszer), illetve az Európai Bizottság által elfogadott általános adatvédelmi kikötések.
   </p>

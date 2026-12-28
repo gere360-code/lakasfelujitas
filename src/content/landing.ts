@@ -59,7 +59,7 @@ export const trackingEnabled = Boolean(trackingConfig.gtmId || trackingConfig.ga
 
 export const privacyNotice = {
   /** A tájékoztató hatálybalépésének napja – publikáláskor frissítendő. */
-  effectiveDate: '2026. december 21.',
+  effectiveDate: '2026. december 28.',
 } as const;
 
 export const seo = {
@@ -398,7 +398,7 @@ export const processSteps: readonly ProcessStep[] = [
 ];
 
 /* ------------------------------------------------------------------
- * Irányárak – Zsolt által megadott számok (2026. 12. 06.), bruttó,
+ * Irányárak – Zsolt által megadott számok (2026. 12. 06., a fürdőszoba 2026. 12. 28.), bruttó,
  * anyaggal együtt. Új számot csak Zsolt jóváhagyásával írjunk ide.
  * ------------------------------------------------------------------ */
 export interface PriceItem {
@@ -419,7 +419,7 @@ export const pricesIntro = {
 export const priceItems: readonly PriceItem[] = [
   {
     title: 'Fürdőszoba-felújítás',
-    price: '2–4 millió Ft',
+    price: '1,5–3,5 millió Ft',
     note: 'Komplett felújítás bontással, gépészettel, burkolással és a szaniterekkel, a fürdőszoba méretétől és a kivitel szintjétől függően.',
   },
   {

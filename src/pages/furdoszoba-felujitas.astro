@@ -1,0 +1,253 @@
+---
+/*
+ * A visszahívás-kérő a Formsparknak küld (submit-form.com), onnan e-mail jön.
+ * Az űrlap azonosítója: formsparkId (src/content/furdo.ts).
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Process from '../components/Process.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import PhoneLink from '../components/PhoneLink.astro';
+import EmailLink from '../components/EmailLink.astro';
+import { contact, phoneHref, priceItems, resolvePhoto } from '../content/landing';
+import {
+  furdoAnchors as anchors,
+  furdoCallback as callback,
+  furdoFaq,
+  furdoHero as hero,
+  furdoPath,
+  furdoPrice as price,
+  furdoSeo,
+  furdoWorks as works,
+  formsparkId,
+} from '../content/furdo';
+
+if (!formsparkId) throw new Error('Hiányzik a Formspark-űrlap azonosítója (src/content/furdo.ts, formsparkId).');
+
+const amount = priceItems.find((item) => item.title === 'Fürdőszoba-felújítás')?.price;
+const heroPhoto = resolvePhoto(hero.photo);
+const donePhoto = resolvePhoto(works.done.photo);
+const progressPhotos = works.progress.photos.flatMap((photo) => resolvePhoto(photo) ?? []);
+
+const tag =
+  'absolute bottom-2 left-2 rounded-[2px] bg-navy-950/88 px-2 py-1 font-display text-[0.8125rem] font-semibold text-cream';
+const field =
+  'mt-1.5 block min-h-12 w-full rounded-md border border-navy-900/45 bg-[#fff] px-3.5 text-base text-navy-950';
+---
+
+<BaseLayout title={furdoSeo.title} description={furdoSeo.description} path={furdoPath}>
+  <Header />
+  <main id="tartalom" tabindex="-1" class="outline-none">
+    <section class="on-dark bg-navy-950 text-cream" aria-labelledby="hero-title">
+      <div class="wrap grid gap-9 pt-7 pb-11 lg:grid-cols-12 lg:items-center lg:gap-x-6 lg:pt-16 lg:pb-20">
+        <div class="lg:col-span-6">
+          <Eyebrow tone="dark">{hero.eyebrow}</Eyebrow>
+          <h1 id="hero-title" class="mt-4 font-display text-display font-bold text-balance">{hero.title}</h1>
+          <p class="mt-4 max-w-[34rem] text-lead text-cream/88">{hero.lead}</p>
+
+          <p class="mt-6">
+            <span class="block text-small text-cream/80">{hero.priceLabel}</span>
+            <strong class="block font-display text-phone-xl font-bold text-gold">{amount}</strong>
+          </p>
+
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a
+              href={`#${anchors.callback}`}
+              class="inline-flex min-h-14 items-center justify-center rounded-md bg-gold px-6 font-display text-base font-semibold text-navy-950 no-underline hover:bg-cream motion-safe:transition-colors"
+            >
+              {hero.callbackLabel}
+            </a>
+            <PhoneLink
+              location="hero"
+              class="min-h-14 justify-center rounded-md border border-cream/45 px-6 text-cream hover:border-gold hover:text-gold"
+            />
+          </div>
+          <p class="mt-3.5 text-small text-cream/80">{hero.note}</p>
+        </div>
+
+        {
+          heroPhoto && (
+            <figure class="relative overflow-hidden rounded-[2px] bg-navy-900 lg:col-span-6">
+              <Image
+                src={heroPhoto.src}
+                alt={heroPhoto.alt}
+                widths={[480, 720, 960, 1200]}
+                sizes="(min-width: 1024px) 36rem, calc(100vw - 2.5rem)"
+                loading="eager"
+                fetchpriority="high"
+                class="aspect-[4/3] w-full object-cover"
+              />
+              <figcaption class={tag}>{heroPhoto.label}</figcaption>
+            </figure>
+          )
+        }
+      </div>
+    </section>
+
+    <section id={anchors.works} class="bg-cream" aria-labelledby="works-title">
+      <div class="wrap py-14 lg:py-24">
+        <h2 id="works-title" class="font-display text-h2 font-bold text-balance">{works.title}</h2>
+        <div class="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-x-6">
+          <article class="lg:col-span-5">
+            {
+              donePhoto && (
+                <figure class="relative overflow-hidden rounded-[2px]">
+                  <Image src={donePhoto.src} alt={donePhoto.alt} widths={[480, 720, 960]} sizes="(min-width: 1024px) 29.5rem, calc(100vw - 2.5rem)" class="aspect-[4/5] w-full object-cover" />
+                  <figcaption class={tag}>{donePhoto.label}</figcaption>
+                </figure>
+              )
+            }
+            <h3 class="mt-4 font-display text-h3 font-semibold">{works.done.title}</h3>
+            <p class="mt-2 text-navy-900/86">{works.done.text}</p>
+          </article>
+          <article class="lg:col-span-7">
+            <div class="grid grid-cols-2 gap-2">
+              {
+                progressPhotos.map((photo) => (
+                  <figure class="relative overflow-hidden rounded-[2px]">
+                    <Image src={photo.src} alt={photo.alt} widths={[360, 560, 800]} sizes="(min-width: 1024px) 20.5rem, calc(50vw - 1.5rem)" class="aspect-[3/4] w-full object-cover" />
+                    <figcaption class={tag}>{photo.label}</figcaption>
+                  </figure>
+                ))
+              }
+            </div>
+            <h3 class="mt-4 font-display text-h3 font-semibold">{works.progress.title}</h3>
+            <p class="mt-2 text-navy-900/86">{works.progress.text}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id={anchors.price} class="border-t border-navy-900/15 bg-cream" aria-labelledby="price-title">
+      <div class="wrap grid gap-8 py-14 lg:grid-cols-12 lg:gap-x-6 lg:py-24">
+        <div class="lg:col-span-5">
+          <h2 id="price-title" class="font-display text-h2 font-bold text-balance">{price.title}</h2>
+          <p class="mt-5 font-display text-display font-bold whitespace-nowrap">{amount}</p>
+          <p class="mt-3 text-navy-900/88">{price.intro}</p>
+        </div>
+        <div class="grid gap-8 sm:grid-cols-2 sm:gap-6 lg:col-span-6 lg:col-start-7">
+          {
+            [
+              { title: price.includedTitle, items: price.included },
+              { title: price.factorsTitle, items: price.factors },
+            ].map((group) => (
+              <div>
+                <h3 class="font-display text-h3 font-semibold">{group.title}</h3>
+                <ul class="mt-3 border-t border-navy-900/20" role="list">
+                  {group.items.map((item) => (
+                    <li class="border-b border-navy-900/20 py-3">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id={anchors.callback} class="on-dark bg-navy-950 text-cream" aria-labelledby="callback-title">
+      <div class="wrap grid gap-8 py-14 lg:grid-cols-12 lg:gap-x-6 lg:py-24">
+        <div class="lg:col-span-5">
+          <h2 id="callback-title" class="font-display text-h2 font-bold text-balance">{callback.title}</h2>
+          <p class="mt-4 text-cream/88 lg:text-lead">{callback.text}</p>
+          <p class="mt-7 text-small text-cream/80">Inkább most beszélne velünk?</p>
+          <PhoneLink location="contact" class="text-phone-xl text-cream hover:text-gold" />
+          <p><EmailLink location="contact" tone="dark" /></p>
+        </div>
+
+        <form id="visszahivas-urlap" action={`https://submit-form.com/${formsparkId}`} method="post" class="grid gap-4 rounded-md bg-cream p-5 text-navy-900 sm:grid-cols-2 sm:p-7 lg:col-span-6 lg:col-start-7">
+          <div>
+            <label for="nev" class="font-semibold">Név</label>
+            <input id="nev" name="nev" type="text" autocomplete="name" required class={field} />
+          </div>
+          <div>
+            <label for="telefon" class="font-semibold">Telefonszám</label>
+            <input id="telefon" name="telefon" type="tel" autocomplete="tel" required class={field} />
+          </div>
+          <div>
+            <label for="telepules" class="font-semibold">Település</label>
+            <input id="telepules" name="telepules" type="text" autocomplete="address-level2" required class={field} />
+          </div>
+          <div>
+            <label for="munka" class="font-semibold">Milyen munka?</label>
+            <select id="munka" name="munka" class={field}>
+              {callback.workOptions.map((option) => <option>{option}</option>)}
+            </select>
+          </div>
+          <input type="hidden" name="_email.subject" value="Visszahívás-kérés: fürdőszoba-felújítás" />
+          <input type="checkbox" name="_honeypot" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="min-h-14 cursor-pointer rounded-md bg-navy-950 px-6 font-display text-base font-semibold text-cream hover:bg-navy-900 sm:col-span-2">
+            {callback.submit}
+          </button>
+          <p class="text-small sm:col-span-2">
+            Az adatait csak a visszahíváshoz és az ajánlatadáshoz használjuk. Részletek az <a href="/adatkezelesi-tajekoztato/" class="font-semibold underline underline-offset-4">adatkezelési tájékoztatóban</a>.
+          </p>
+          <p id="urlap-uzenet" role="status" class="font-semibold empty:hidden sm:col-span-2"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="bg-cream" aria-labelledby="faq-title">
+      <div class="wrap grid gap-7 py-14 lg:grid-cols-12 lg:gap-x-6 lg:py-24">
+        <h2 id="faq-title" class="font-display text-h2 font-bold text-balance lg:col-span-4">Gyakori kérdések</h2>
+        <div class="border-t border-navy-900/20 lg:col-span-7 lg:col-start-6">
+          {
+            furdoFaq.map((item) => (
+              <details class="border-b border-navy-900/20">
+                <summary class="flex min-h-11 cursor-pointer items-start justify-between gap-4 py-[1.125rem] font-semibold">
+                  <span>{item.question}</span>
+                  <span class="faq-icon" aria-hidden="true" />
+                </summary>
+                <p class="pr-9 pb-5 text-navy-900/86">{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <Process />
+  </main>
+  <Footer />
+  <script is:inline define:vars={{ texts: callback, phone: contact.phoneDisplay, phoneHref }}>
+    var form = document.getElementById('visszahivas-urlap');
+    var message = document.getElementById('urlap-uzenet');
+    var button = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (button.disabled) return;
+      var data = Object.fromEntries(new FormData(form));
+      button.disabled = true;
+      button.textContent = texts.sending;
+      message.textContent = '';
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error(String(response.status));
+          form.reset();
+          message.textContent = texts.success;
+          // Mérés csak hozzájárulás után, személyes adat nélkül.
+          if (window.pgTagsLoaded) {
+            window.dataLayer.push({ event: 'cta_click', cta_type: 'callback', cta_location: 'contact' });
+          }
+        })
+        .catch(function () {
+          message.textContent = texts.error + ' ';
+          var link = document.createElement('a');
+          link.href = phoneHref;
+          link.className = 'underline underline-offset-4';
+          link.textContent = phone;
+          message.append(link);
+        })
+        .finally(function () {
+          button.disabled = false;
+          button.textContent = texts.submit;
+        });
+    });
+  </script>
+</BaseLayout>
